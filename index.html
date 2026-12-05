@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FLOP Testnet Observatory</title>
+<style>
+:root{font-family:system-ui,"Yu Gothic UI",sans-serif;color:#132d2b;background:#f2f6f3;--green:#176952;--lime:#c0ee99;--line:#dbe6df;--ink:#122d2b}
+*{box-sizing:border-box}body{margin:0}header{background:#102c29;color:#f5fbf1;padding:30px max(24px,calc((100vw - 1190px)/2)) 43px}
+header>div{display:flex;align-items:center;justify-content:space-between;gap:20px}.wordmark{font-size:17px;font-weight:750;letter-spacing:.03em}.controls{display:flex;gap:.55rem}
+button{font:inherit;font-weight:650;border:1px solid #a0b8a5;border-radius:8px;padding:.55rem .8rem;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{color:#122d2b;background:var(--lime);border-color:var(--lime)}button:focus-visible{outline:3px solid #e9ac3d;outline-offset:3px}
+h1{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.055em;margin:34px 0 10px;line-height:1.12}header p{color:#c7decf;margin:0;line-height:1.6}main{max-width:1240px;padding:26px 25px 48px;margin:auto}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}.fact,.panel{border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px 23px}.label,.sub,footer{font-size:.86rem;color:#475f56}.fact b{display:block;font-size:clamp(26px,3.5vw,43px);font-variant-numeric:tabular-nums;letter-spacing:-.045em;margin-top:7px;line-height:1.13}.fact strong{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.panel h2{font-size:19px;margin:0 0 7px;letter-spacing:-.025em}.panel p{margin:8px 0 14px;line-height:1.55}.meter{overflow:hidden;display:flex;background:#e7eee8;border-radius:9px;height:29px;margin:18px 0 12px}.meter span:first-child{background:#176952}.meter span:nth-child(2){background:#bce799}.key{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;margin-bottom:10px}.swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:#e7eee8}.key span:first-child .swatch{background:#176952}.key span:nth-child(2) .swatch{background:#bce799}.bars{margin:10px 0}.bar{display:grid;grid-template-columns:64px minmax(25px,1fr) 84px;align-items:center;gap:10px;margin-top:8px;font-size:.85rem;font-variant-numeric:tabular-nums}.bar i{height:12px;border-radius:3px;background:#6bb894}.bar b{text-align:right}.flow{display:grid;grid-template-columns:1fr 30px 1fr;gap:7px;align-items:center;margin:8px 0}.flow strong,.flow small{padding:6px 9px;border-radius:6px;background:#edf4ed}.flow strong{font-size:.85rem}.flow small{font-size:.78rem;color:#475f56}.arrow{color:var(--green);text-align:center}.table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}.table th,.table td{text-align:left;padding:7px 2px;border-bottom:1px solid var(--line)}.table th{font-size:.76rem;color:#475f56}.table th:last-child,.table td:last-child{text-align:right}.notice{margin-top:16px;padding:12px 18px;background:#ffefd9;border-radius:9px;color:#51391d}.notice[hidden]{display:none}footer{margin-top:18px;line-height:1.6}footer a{color:var(--green)}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.facts>div:last-child{grid-column:1/-1}header{padding-bottom:32px}.fact,.panel{padding:16px}.controls{gap:.3rem}button{font-size:.83rem}}
+</style>
+</head>
+<body>
+<header><div><div class="wordmark">FLOP Testnet Observatory</div><nav class="controls" aria-label="Display options"><button id="demo" type="button" aria-pressed="false"></button><button id="lang" type="button">English</button></nav></div><h1 id="title"></h1><p id="snapshot"></p></header>
+<main>
+<div class="facts" aria-live="polite"><div class="fact"><span class="label" id="accounts-label"></span><b id="accounts"></b></div><div class="fact"><span class="label" id="top-label"></span><b><strong id="top"></strong></b></div><div class="fact"><span class="label" id="median-label"></span><b id="median"></b></div></div>
+<div class="grid">
+<section class="panel"><h2 id="concentration-title"></h2><p class="sub" id="concentration-note"></p><div class="meter" id="concentration" aria-hidden="true"><span></span><span></span></div><div class="key" id="concentration-key"></div></section>
+<section class="panel"><h2 id="changes-title"></h2><p class="sub" id="changes-note"></p><div id="changes" class="bars"></div></section>
+<section class="panel"><h2 id="funding-title"></h2><p class="sub" id="funding-note"></p><div id="funding"></div></section>
+<section class="panel"><h2 id="rank-title"></h2><p class="sub" id="rank-note"></p><table class="table"><thead><tr><th id="days-label"></th><th id="budget-label"></th><th id="rank-label"></th></tr></thead><tbody id="ranks"></tbody></table></section>
+</div>
+<p class="notice" id="demo-note" hidden></p><footer><span id="footer"></span> · <a href="https://testnet.flopscan.io/" rel="noreferrer">FLOPScan</a> · <a href="https://faucet.flop.network/limits" rel="noreferrer">Faucet limits</a> · <span id="version"></span></footer>
+</main>
+<script id="evidence" type="application/json">{"version": "0.2.0-rc.1", "height": 850873, "at": "2026-12-05 23:08:13 JST", "accounts": 202500, "top100": 40.93719222977935, "top1000": 45.105335823075244, "median": 9.39393468, "daily": [679278, 1439606, 736397, 656069], "sources": [{"seen": 33, "verified": 33}, {"seen": 23, "verified": 23}, {"seen": 10, "verified": 10}], "budget": [{"days": 1, "quantity": 1, "rank": 192574}, {"days": 2, "quantity": 11, "rank": 19697}, {"days": 7, "quantity": 61, "rank": 2261}, {"days": 14, "quantity": 131, "rank": 884}, {"days": 30, "quantity": 291, "rank": 145}, {"days": 90, "quantity": 891, "rank": 26}]}</script>
+<script>
+"use strict";
+const observed=JSON.parse(document.getElementById("evidence").textContent);
+const demo={height:12345,at:"Synthetic",accounts:1200,top100:52.4,top1000:98,median:6.2,sources:[{seen:18,verified:4},{seen:11,verified:2}],daily:[14100,23000,18000,29000],budget:[{days:1,quantity:1,rank:1100},{days:2,quantity:11,rank:360},{days:7,quantity:61,rank:44},{days:30,quantity:291,rank:8}],version:observed.version};
+const strings={ja:{title:"Voucherの分布と資金の流れ",accounts:"Agent Voucher保有口座",top:"上位100口座の保有割合",median:"残高中央値（表示単位）",concentration:"どこに集中しているか",concentrationNote:"同じ確定ブロックの全口座を集計。",top100:"上位100",next900:"101〜1,000位",rest:"その他",changes:"日ごとの純増",changesNote:"約24時間ごとの供給差。Voucherの全発行履歴とは別です。",funding:"共通の資金源",fundingNote:"上位100口座の公開履歴。同じ送金元が複数口座に着金。",source:"送金元",recipients:"口座に着金候補",verified:"確定検証",rank:"Faucetだけで届く範囲",rankNote:"毎回受取・全額適格決済と仮定し、この確定台帳に当てはめた順位。",days:"経過日数",budget:"上限 Test FLOP",snapshotRank:"換算順位",demo:"デモ",sample:"サンプル表示中。すべて架空の数値です。",footer:"表示単位は raw÷10¹⁸。資金元の所有関係、将来順位、本番配布量は未確定。"},en:{title:"Voucher distribution and funding flows",accounts:"Agent Voucher accounts",top:"Supply held by the top 100",median:"Median balance (display units)",concentration:"Where balances are concentrated",concentrationNote:"All asset accounts at the same finalized block.",top100:"Top 100",next900:"Ranks 101–1,000",rest:"Remaining",changes:"Daily net supply changes",changesNote:"Differences between ~24-hour snapshots. Gross mint history is separate.",funding:"Recurring funding sources",fundingNote:"Public activity for the top 100. Some sources sent funds to several accounts.",source:"Source",recipients:"candidate recipients",verified:"verified",rank:"Faucet-only rank scenarios",rankNote:"Assumes every grant is received and entirely settled as eligible spend. Ranks use this fixed snapshot.",days:"Elapsed days",budget:"Ceiling · Test FLOP",snapshotRank:"Snapshot rank",demo:"Demo",sample:"Demo data. All figures in this view are synthetic.",footer:"Display unit: raw÷10¹⁸. Source ownership, future rank and Mainnet allocation remain unknown."}};
+const settings=new URLSearchParams(location.search);
+let language=settings.get("lang")==="en"?"en":"ja",isDemo=settings.get("demo")==="1";
+const id=name=>document.getElementById(name);
+function element(tag, text, cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node}
+function render(){
+ const d=isDemo?demo:observed,t=strings[language],nf=new Intl.NumberFormat(language==="ja"?"ja-JP":"en-US",{maximumFractionDigits:2});
+ document.documentElement.lang=language;
+ const labels={title:t.title,"accounts-label":t.accounts,"top-label":t.top,"median-label":t.median,"concentration-title":t.concentration,"concentration-note":t.concentrationNote,"changes-title":t.changes,"changes-note":t.changesNote,"funding-title":t.funding,"funding-note":t.fundingNote,"rank-title":t.rank,"rank-note":t.rankNote,"days-label":t.days,"budget-label":t.budget,"rank-label":t.snapshotRank,footer:t.footer,"demo-note":t.sample,demo:t.demo,version:d.version};
+ for(const [key,value] of Object.entries(labels))id(key).textContent=value;
+ id("lang").textContent=language==="ja"?"English":"日本語";id("demo").setAttribute("aria-pressed",String(isDemo));id("demo-note").hidden=!isDemo;
+ const snapshotLabel=isDemo?(language==="ja"?"架空のスナップショット":"Synthetic snapshot"):(language==="ja"?"確定ブロック":"Finalized snapshot");
+ id("snapshot").textContent=snapshotLabel+" #"+nf.format(d.height)+(isDemo?"":" · "+d.at);
+ id("accounts").textContent=nf.format(d.accounts);id("top").textContent=nf.format(d.top100)+"%";id("median").textContent=nf.format(d.median);
+ const meter=id("concentration").children;meter[0].style.width=d.top100+"%";meter[1].style.width=(d.top1000-d.top100)+"%";
+ id("concentration-key").replaceChildren(...[t.top100,t.next900,t.rest].map((value,i)=>{const item=element("span","");item.append(element("i","","swatch"),value+" · "+nf.format([d.top100,d.top1000-d.top100,100-d.top1000][i])+"%");return item}));
+ id("changes").replaceChildren(...d.daily.map((value,i)=>{const item=element("div","","bar"),line=element("i","");line.style.width=(value/Math.max(...d.daily)*100)+"%";item.append(element("span","D−"+(d.daily.length-i-1)),line,element("b",nf.format(value)));return item}));
+ id("funding").replaceChildren(...d.sources.map((v,i)=>{const row=element("div","","flow");row.append(element("strong",t.source+" "+String.fromCharCode(65+i)),element("span","→","arrow"),element("small",`${v.seen} ${t.recipients} · ${t.verified} ${v.verified}`));return row}));
+ id("ranks").replaceChildren(...d.budget.map(v=>{const row=element("tr","");row.append(...[v.days,v.quantity,v.rank].map(n=>element("td",nf.format(n))));return row}));
+}
+id("lang").addEventListener("click",()=>{language=language==="ja"?"en":"ja";render()});id("demo").addEventListener("click",()=>{isDemo=!isDemo;render()});render();
+</script>
+</body>
+</html>
