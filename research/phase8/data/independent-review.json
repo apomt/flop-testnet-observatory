@@ -1,0 +1,244 @@
+{
+  "classification": {
+    "account_created_before_transfer_same_dispatch": 59638,
+    "earlier_account_creation_other_dispatch": 0,
+    "earlier_deposit_mint_or_endowment_other_dispatch": 0,
+    "excluded_first_observed_known_signer_10000000000000000000_raw": 106,
+    "excluded_first_observed_known_signer_1000000000000000000_raw": 2
+  },
+  "cohort_count": 59638,
+  "followup_window": {
+    "end_ms": 1796046478000,
+    "height": [
+      448897,
+      464960
+    ],
+    "horizons": [
+      {
+        "at_least_one_settlement_gross_at_least_half_flop": 20,
+        "cumulative_observed_gross_at_least_half_flop": 20,
+        "deadline_equals_cutoff_timestamp": 0,
+        "first_settlement_exact_agent_voucher_same_dispatch": 30,
+        "first_settlement_exact_asset_and_ledger_same_dispatch": 30,
+        "first_settlement_gross_at_least_half_flop": 20,
+        "first_settlement_prior_external_transfer": 7,
+        "first_settlement_prior_open": 0,
+        "first_settlement_prior_unclassified_deposit_or_mint": 0,
+        "hours": 1,
+        "known_signer_later_10_amount_wallets": 0,
+        "mature_wallets": 59638,
+        "right_censored_wallets": 0,
+        "settled_in_one_hour_in_same_mature_subset": 30,
+        "settled_wallets": 30,
+        "voucher_wallets": 30
+      },
+      {
+        "at_least_one_settlement_gross_at_least_half_flop": 3,
+        "cumulative_observed_gross_at_least_half_flop": 3,
+        "deadline_equals_cutoff_timestamp": 0,
+        "first_settlement_exact_agent_voucher_same_dispatch": 3,
+        "first_settlement_exact_asset_and_ledger_same_dispatch": 3,
+        "first_settlement_gross_at_least_half_flop": 2,
+        "first_settlement_prior_external_transfer": 2,
+        "first_settlement_prior_open": 0,
+        "first_settlement_prior_unclassified_deposit_or_mint": 0,
+        "hours": 6,
+        "known_signer_later_10_amount_wallets": 0,
+        "mature_wallets": 41268,
+        "right_censored_wallets": 18370,
+        "settled_in_one_hour_in_same_mature_subset": 2,
+        "settled_wallets": 3,
+        "voucher_wallets": 3
+      },
+      {
+        "hours": 24,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 48,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 72,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 168,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 336,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 720,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      }
+    ]
+  },
+  "maturity_window": {
+    "end_ms": 1796055412000,
+    "height": [
+      448897,
+      470400
+    ],
+    "horizons": [
+      {
+        "at_least_one_settlement_gross_at_least_half_flop": 20,
+        "cumulative_observed_gross_at_least_half_flop": 20,
+        "deadline_equals_cutoff_timestamp": 0,
+        "first_settlement_exact_agent_voucher_same_dispatch": 30,
+        "first_settlement_exact_asset_and_ledger_same_dispatch": 30,
+        "first_settlement_gross_at_least_half_flop": 20,
+        "first_settlement_prior_external_transfer": 7,
+        "first_settlement_prior_open": 0,
+        "first_settlement_prior_unclassified_deposit_or_mint": 0,
+        "hours": 1,
+        "known_signer_later_10_amount_wallets": 0,
+        "mature_wallets": 59638,
+        "right_censored_wallets": 0,
+        "settled_in_one_hour_in_same_mature_subset": 30,
+        "settled_wallets": 30,
+        "voucher_wallets": 30
+      },
+      {
+        "at_least_one_settlement_gross_at_least_half_flop": 19,
+        "cumulative_observed_gross_at_least_half_flop": 20,
+        "deadline_equals_cutoff_timestamp": 0,
+        "first_settlement_exact_agent_voucher_same_dispatch": 59,
+        "first_settlement_exact_asset_and_ledger_same_dispatch": 59,
+        "first_settlement_gross_at_least_half_flop": 18,
+        "first_settlement_prior_external_transfer": 34,
+        "first_settlement_prior_open": 0,
+        "first_settlement_prior_unclassified_deposit_or_mint": 0,
+        "hours": 6,
+        "known_signer_later_10_amount_wallets": 0,
+        "mature_wallets": 53757,
+        "right_censored_wallets": 5881,
+        "settled_in_one_hour_in_same_mature_subset": 22,
+        "settled_wallets": 59,
+        "voucher_wallets": 59
+      },
+      {
+        "hours": 24,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 48,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 72,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 168,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 336,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 720,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      }
+    ]
+  },
+  "method": "Raw SCALE fields plus original signed extrinsic layout; independently reconstructed dispatch and channel joins; aggregate only.",
+  "original_window": {
+    "end_ms": 1796038163000,
+    "height": [
+      448897,
+      460272
+    ],
+    "horizons": [
+      {
+        "at_least_one_settlement_gross_at_least_half_flop": 17,
+        "cumulative_observed_gross_at_least_half_flop": 17,
+        "deadline_equals_cutoff_timestamp": 0,
+        "first_settlement_exact_agent_voucher_same_dispatch": 25,
+        "first_settlement_exact_asset_and_ledger_same_dispatch": 25,
+        "first_settlement_gross_at_least_half_flop": 17,
+        "first_settlement_prior_external_transfer": 5,
+        "first_settlement_prior_open": 0,
+        "first_settlement_prior_unclassified_deposit_or_mint": 0,
+        "hours": 1,
+        "known_signer_later_10_amount_wallets": 0,
+        "mature_wallets": 55059,
+        "right_censored_wallets": 4579,
+        "settled_in_one_hour_in_same_mature_subset": 25,
+        "settled_wallets": 25,
+        "voucher_wallets": 25
+      },
+      {
+        "hours": 6,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 24,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 48,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 72,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 168,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 336,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      },
+      {
+        "hours": 720,
+        "mature_wallets": 0,
+        "reachability_defined": false,
+        "right_censored_wallets": 59638
+      }
+    ]
+  },
+  "raw_source_signer_dispatches_confirmed": 2834,
+  "raw_source_signer_dispatches_mismatched": 0
+}

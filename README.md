@@ -8,6 +8,8 @@ Open `index.html` in a modern browser. No installation, local server, wallet or 
 
 Optional URL parameters are `?lang=en` and `?demo=1`. Desktop screenshots show the Japanese evidence view and the English demo. The demo deliberately uses a different block and synthetic balances.
 
+[Independent research / 独立研究レポート](research/phase8/)
+
 ## Data and methodology / データと集計方法
 
 - Voucher balances were reconciled against supply at finalized FLOP Testnet block **850,873**, **2026-12-05 14:08:13 UTC** (23:08:13 JST). The snapshot covers 202,500 accounts. Concentration divides summed top balances by the reconciled Voucher supply. Displayed amounts use 18 decimals before formatting. Daily observations compare total supply at the sampled boundaries.

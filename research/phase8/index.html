@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="research.css">
+  <title>FLOP Testnet · From starter grant to inference</title>
+</head>
+<body>
+  <a class="skip" href="#findings">Skip to findings</a>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="top" aria-label="Research navigation">
+        <a href="../../">FLOP Testnet Observatory</a>
+        <div><a href="#english">English</a><a href="#japanese" lang="ja">日本語</a><a href="#files">Data &amp; code</a></div>
+      </nav>
+      <div class="intro">
+        <p class="eyebrow">Independent technical report <span>·</span> December 2026</p>
+        <h1>From starter grant<br>to inference</h1>
+        <p>What it cost Testnet wallets to complete a first paid session, measured from a fixed window of finalized chain records.</p>
+        <p class="scope"><strong>Frozen cohort</strong> · Grants in blocks 448,897–460,272 <span>·</span> Follow-up through 470,400</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="findings" id="findings" aria-label="Key results">
+      <div><span>First-grant candidates</span><strong>59,638</strong><small>Observed 1 FLOP transfers meeting the cohort rules</small></div>
+      <div><span>First settlement within one hour</span><strong>30</strong><small>0.0503% of 59,638 wallets followed for the full hour</small></div>
+      <div><span>One-session 0.5 FLOP target</span><strong>363</strong><small>Of 2,017 observed paths at or above 0.5 FLOP, with a 1 FLOP budget</small></div>
+    </section>
+
+    <section class="panel" id="english" aria-labelledby="eng-title">
+      <div class="section-head">
+        <h2 id="eng-title">What the records show</h2>
+        <a class="button" href="paper-en.md">Full English report (.md)</a>
+      </div>
+      <p>Wallets enter the cohort after a successful 1 FLOP transfer from the documented faucet signer, account creation in the same dispatch, and no earlier observed incoming transfer in the indexed interval. Prior history outside that interval and the off-chain claim type remain unknown.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Mature cohort and first settlements by duration">
+        <table>
+          <thead><tr><th scope="col">Follow-up</th><th scope="col">Fully observed</th><th scope="col">First settlement</th><th scope="col">Still censored</th></tr></thead>
+          <tbody><tr><th scope="row">1 hour</th><td>59,638</td><td>30</td><td>0</td></tr>
+<tr><th scope="row">6 hours</th><td>53,757</td><td>59</td><td>5,881</td></tr>
+<tr><th scope="row">24 hours</th><td>0</td><td>—</td><td>59,638</td></tr>
+<tr><th scope="row">48 hours</th><td>0</td><td>—</td><td>59,638</td></tr>
+<tr><th scope="row">7 days</th><td>0</td><td>—</td><td>59,638</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">The six-hour row follows the earliest entrants. Its denominator differs from the one-hour row. A dash means the horizon had not matured. Wallets do not measure unique people.</p>
+      <p>All 30 first-hour settlements matched a same-dispatch Agent Voucher. Twenty wallets reached 0.5 FLOP in observed payments within the hour. A separate signed-offer snapshot (height 881,839) had six of eight offers above 1 FLOP minimum escrow.</p>
+      <div class="two">
+        <div><h3>Capital and fees</h3><p>363 observed paths at or above 0.5 FLOP fit a 1 FLOP budget if both observed agent-paid fees were sponsored. The replay keeps recorded settlement and opening collateral. It measures capital requirements on observed paths. It cannot estimate how often fresh wallets find a usable offer.</p></div>
+        <div><h3>Operator pilot</h3><p>Test a signed 0.5 FLOP service and escrow with a 0.01 FLOP reserve. Preflight the balance and require opening plus the more expensive of settlement or timeout recovery to fit the remaining 0.49 FLOP. Measure both terminal outcomes and miner capacity.</p></div>
+      </div>
+      <p>The later Runtime 1014047 simulation covers 72 cases per scenario, ten policies and four assumption sets. The combined fee and escrow policy yielded 56/72 settlements under the middle assumptions and 0/72 when the task price was 1 FLOP under stress. The outcomes depend on the modeled prices, success rates and return behavior.</p>
+      <p class="note">The analysis is an independently checked technical report. No formal academic peer review has been completed. Airdrop allocation and causal effects remain outside its results.</p>
+    </section>
+
+    <section class="panel" id="japanese" lang="ja" aria-labelledby="ja-title">
+      <div class="section-head">
+        <h2 id="ja-title">初回付与から推論決済まで</h2>
+        <a class="button" href="paper-ja.md">日本語の全文（.md）</a>
+      </div>
+      <p>固定した候補59,638口座を追跡し、1時間以内の初回決済を30口座で確認しました。6時間まで観測できたのは付与が早い部分集団です。採点区間全体の継続率やFaucet制度の正確な切替時期は確定していません。</p>
+      <p>観測された0.5 FLOP以上の決済2,017経路のうち、最初の1 FLOPから記録上の預託・手数料・余裕額を賄えたのは363経路でした。既存手数料を全額補助する試算でも363経路です。実際のFaucet継続受取は別の観測です。</p>
+      <p>改善案は、0.5 FLOPの低予算オファーで、開始費用に加えて決済・タイムアウト回収の高い方を事前に見積もる小規模試行です。後期Runtimeでの試算結果は条件によって変わり、観測から手数料の因果効果は推定していません。</p>
+      <p class="note">独立技術レポート。学術誌の査読は未実施です。</p>
+    </section>
+
+    <section class="panel" aria-labelledby="plot-title">
+      <h2 id="plot-title">Frozen cohort and capital replay</h2>
+      <figure><img src="phase7-cohort-and-capital.png" width="2187" height="875" loading="lazy" alt="Quarter-hour first-settlement counts in the frozen study and affordability at grants of 1, 2, 5 and 10 FLOP, for all selected completed paths.">
+        <figcaption>This figure uses the original frozen cutoff and all observed payments in the fee-linked subset. The follow-up table and the 0.5 FLOP analysis above use their separately stated scopes.</figcaption>
+      </figure>
+    </section>
+
+    <section class="panel" id="files" aria-labelledby="files-title">
+      <h2 id="files-title">Data and reproducibility <span lang="ja">データと再現</span></h2>
+      <div class="resource-grid">
+        <div><h3>Methods</h3><ul><li><a href="methods.md">Independent checks and limitations</a></li><li><a href="reproduce.md">Source boundaries and replay commands</a></li><li><a href="queries.sql">Aggregation SQL</a></li><li><a href="data-dictionary.md">Data dictionary</a></li></ul></div>
+        <div><h3>Aggregates</h3><ul><li><a href="data/followup.json">Fixed cohort follow-up</a></li><li><a href="data/independent-review.json">Independent re-count</a></li><li><a href="data/qualifying-capital-replay.json">0.5 FLOP capital replay</a></li><li><a href="data/offer-minimum-summary.json">Signed-offer minimums</a></li><li><a href="data/high-fee-scenarios.json">Later Runtime simulations</a></li><li><a href="data/voucher-stock-and-flow.json">Voucher stock-and-flow evidence</a></li></ul></div>
+        <div><h3>Code and evidence</h3><ul><li><a href="code.zip">Offline review and replay scripts (ZIP)</a></li><li><a href="policy-review.md">Operator policy comparison</a></li><li><a href="SHA256SUMS.txt">SHA-256 file manifest</a></li><li><a href="https://snapshots.flop.network/testnet/archive/latest.json" rel="noreferrer">Official archive manifest</a></li></ul></div>
+      </div>
+      <p class="note">All published research data in this candidate are aggregates. Raw wallet tables, signing material and state proof witness files are excluded.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../../">FLOP Testnet Observatory</a> · Independent community research</footer>
+</body>
+</html>

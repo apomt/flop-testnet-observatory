@@ -1,0 +1,60 @@
+{
+  "schema": "flop.rpc-snapshot.v1",
+  "name": "20261205T021713Z-810355",
+  "node": "testnet-snapshot-sg1",
+  "pruning": "archive",
+  "genesis_hash": "0x918abd58fb16306b30ef3886514cfaebffecb4de43e82b6f8ec4795c43cfd800",
+  "finalized_at_least": 810355,
+  "finalized_hash": "0x7da323dbbfa20f607d7a05662ae60036aa7382bd926500b4392b3df664af606a",
+  "spec_version": 1014047,
+  "node_image": "zkv-relay-1.1.0@sha256:d9d0e1c991ef99a3e3afb57a0278fbf95a390469f7a1079f88dad872cadd9e9d",
+  "format": "tar | zstd, split; cat the parts in order",
+  "total_bytes": 35806019866,
+  "parts": [
+    {
+      "file": "db.tar.zst.aaa",
+      "bytes": 4294967296,
+      "sha256": "49c17db3e9e2051a0464139aa8171af244f816097ad8a249579bb109a2f89ca0"
+    },
+    {
+      "file": "db.tar.zst.aab",
+      "bytes": 4294967296,
+      "sha256": "db9ffd504784a261d4536d865231b4f9af574f597d17ca3faa0399e77687e9ad"
+    },
+    {
+      "file": "db.tar.zst.aac",
+      "bytes": 4294967296,
+      "sha256": "0ef13d2addc6d82be266e90a11d26c3e38d9321b09953ec61310cada7369fc2c"
+    },
+    {
+      "file": "db.tar.zst.aad",
+      "bytes": 4294967296,
+      "sha256": "41f7eccaaef449ffc44f6d9a5dc6715c4fd2781de84881b4b8f7f70aae1b6b73"
+    },
+    {
+      "file": "db.tar.zst.aae",
+      "bytes": 4294967296,
+      "sha256": "bcfa32879511b32642e3f7ea6e27491f2e37f13cddc2ec9bdd85303ead40eaa5"
+    },
+    {
+      "file": "db.tar.zst.aaf",
+      "bytes": 4294967296,
+      "sha256": "9a1cad7e6a9efec95cf467cde86c709464c2dd2721abb139e19f4fd7c00d78f9"
+    },
+    {
+      "file": "db.tar.zst.aag",
+      "bytes": 4294967296,
+      "sha256": "404fadb929124f91d1fc5ea04626fbd8939dba29306874877cac6f00e5cde37b"
+    },
+    {
+      "file": "db.tar.zst.aah",
+      "bytes": 4294967296,
+      "sha256": "eb157112777b3c1232dbd7c48e7c8278010809e7581a79924889400e75140cf4"
+    },
+    {
+      "file": "db.tar.zst.aai",
+      "bytes": 1446281498,
+      "sha256": "43095046d46fa3408bd9e177b475b91c8957deef987726a58d3f4022ab2d056e"
+    }
+  ]
+}
